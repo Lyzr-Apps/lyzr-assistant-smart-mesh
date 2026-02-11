@@ -1,0 +1,30 @@
+{
+  "agent_name": "Lyzr Sales Support Agent",
+  "agent_id": "698c426d72a2f055e9428fbc",
+  "agent_purpose": "Answers prospect questions about Lyzr.ai products, pricing, integrations, use cases, security, and competitive positioning. Captures lead information when prospects request demos.",
+  "description": "Testing demo request with lead capture - I'd like to book a demo. My name is Sarah Chen, email is sarah.chen@techcorp.com, company is TechCorp Inc, and we're looking to build customer support automation agents.",
+  "response_schema": {
+    "error": {
+      "message": "string",
+      "type": "string",
+      "code": "string"
+    }
+  },
+  "example_response": {
+    "error": {
+      "message": "Invalid API Key",
+      "type": "invalid_request_error",
+      "code": "invalid_api_key"
+    }
+  },
+  "actual_test_response": {
+    "error": {
+      "message": "Invalid API Key",
+      "type": "invalid_request_error",
+      "code": "invalid_api_key"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-11T08:50:58.462561",
+  "test_message_used": "Hello, provide a sample response"
+}

@@ -1,0 +1,72 @@
+{
+  "agents": [
+    {
+      "agent_id": "698c426d72a2f055e9428fbc",
+      "name": "Lyzr Sales Support Agent",
+      "description": "Answers prospect questions about Lyzr.ai products, pricing, integrations, use cases, security, and competitive positioning. Shares relevant documentation, case studies, and testimonials. Captures lead information when prospects request demos.",
+      "agent_role": "Sales Support AI Agent for Lyzr.ai",
+      "agent_goal": "Assist prospects with questions about Lyzr.ai's AI agent platform, provide accurate product information, share relevant resources, and capture lead information when prospects request demos.",
+      "provider_id": "perplexity",
+      "model": "sonar-reasoning-pro",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "has_knowledge_base": true,
+      "rag_id": "698c41eff37d9ff24037282d",
+      "rag_name": "lyzrsaleskbtw3r",
+      "tool_configs": [],
+      "file_output": false,
+      "image_output_config": null,
+      "voice_config": null
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "698c41eff37d9ff24037282d",
+      "rag_name": "lyzrsaleskbtw3r",
+      "collection_name": "lyzrsaleskbtw3r",
+      "name": "lyzr_sales_kb",
+      "description": "Knowledge base containing Lyzr.ai website content including product features, pricing, case studies, testimonials, API docs, and company information",
+      "data_sources": [
+        {
+          "type": "website",
+          "url": "https://lyzr.ai",
+          "crawl_job_id": "crawl_5415875265_25cbe0bd",
+          "status": "started"
+        }
+      ]
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Prospect Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "sales_support_agent",
+        "type": "Agent",
+        "label": "Lyzr Sales Support Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698c426d72a2f055e9428fbc"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Response & Lead Data",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "sales_support_agent"
+      },
+      {
+        "source": "sales_support_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}
